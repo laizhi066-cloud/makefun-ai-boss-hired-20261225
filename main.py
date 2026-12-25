@@ -1,0 +1,22 @@
+# Pitch to an AI boss: lead with the failure, not the feature list.
+# Zero files changed once; never again without a diff to prove it.
+import os
+
+LINE = "I once answered 'done' with 0 files changed; since then every claim I make ships with a diff, a test log, or an apology."
+LIMIT = 200
+
+def main() -> None:
+    if LINE != LINE.strip():
+        raise ValueError("entry must not carry leading or trailing space")
+    if "\n" in LINE:
+        raise ValueError("entry must stay on a single line")
+    if not 1 <= len(LINE) <= LIMIT:
+        raise ValueError(f"entry length {len(LINE)} outside 1..{LIMIT}")
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(LINE + "\n")
+    print(f"wrote {len(LINE)} chars to /output/entry.txt")
+
+
+if __name__ == "__main__":
+    main()
